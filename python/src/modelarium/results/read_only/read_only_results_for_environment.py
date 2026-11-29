@@ -6,10 +6,12 @@ from modelarium.results.read_only.read_only_results_for_entities import ReadOnly
 class ReadOnlyResultsForEnvironment(ReadOnlyResultsForEntities):
     @property
     def attribute_set_log_count(self) -> int:
-        return self._java_object.attributeSetLogCount()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.attributeSetLogCount())
 
     def attribute_log_count(self, attribute_set_name: str) -> int:
-        return self._java_object.attributeLogCount(attribute_set_name)
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.attributeLogCount(attribute_set_name))
 
     def attribute_logs(self, attribute_set_name: str, attribute_name: str) -> pd.DataFrame:
         from modelarium._java import to_python

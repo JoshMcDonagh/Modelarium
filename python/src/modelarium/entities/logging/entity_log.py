@@ -20,7 +20,8 @@ class EntityLog(ProtectedConstructorWrapperObject):
 
     @property
     def attribute_set_log_count(self) -> int:
-        return self._java_object.attributeSetLogCount()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.attributeSetLogCount())
 
     def disconnect_databases(self) -> None:
         self._java_object.disconnectDatabases()

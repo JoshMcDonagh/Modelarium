@@ -19,10 +19,12 @@ class ReadOnlyEntity(ProtectedConstructorWrapperObject):
         return to_python(str, self._java_object.name())
 
     def attribute_set_count(self) -> int:
-        return self._java_object.attributeSetCount()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.attributeSetCount())
 
     def attribute_count(self) -> int:
-        return self._java_object.attributeCount()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.attributeCount())
 
     @abstractmethod
     def get_attribute_set(self, attribute_set_identifier: int | str) -> ReadOnlyAttributeSet:

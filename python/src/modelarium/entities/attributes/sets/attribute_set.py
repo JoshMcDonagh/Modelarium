@@ -31,7 +31,8 @@ class AttributeSet(ABC, WrapperObject):
 
     @property
     def size(self) -> int:
-        return self._java_object.size()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.size())
 
     @abstractmethod
     def get(self, attribute_id: int | str) -> Attribute:

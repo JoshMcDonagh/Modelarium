@@ -21,7 +21,8 @@ class ReadOnlyAttributeSet(ABC, ProtectedConstructorWrapperObject):
 
     @property
     def size(self) -> int:
-        return self._java_object.size()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.size())
 
     def get_log(self) -> AttributeSetLog:
         from modelarium._java import to_python

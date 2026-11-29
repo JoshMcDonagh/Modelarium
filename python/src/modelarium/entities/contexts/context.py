@@ -26,10 +26,12 @@ class Context(ABC, ProtectedConstructorWrapperObject):
         return to_python(ReadOnlyClock, self._java_object.getClock())
 
     def does_agent_exist_in_this_core(self, agent_name: str) -> bool:
-        return self._java_object.doesAgentExistInThisCore(agent_name)
+        from modelarium._java import to_python
+        return to_python(bool, self._java_object.doesAgentExistInThisCore(agent_name))
 
     def get_current_population_size(self) -> int:
-        return self._java_object.getCurrentPopulationSize()
+        from modelarium._java import to_python
+        return to_python(bool, self._java_object.getCurrentPopulationSize())
 
     def get_agent(self, target_agent_name: str) -> ReadOnlyAgent:
         from modelarium.entities.read_only.read_only_agent import ReadOnlyAgent

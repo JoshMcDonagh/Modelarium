@@ -130,16 +130,16 @@ def _config_to_python(java_config: Any) -> Config:
     from modelarium._java import to_python
     from datetime import timedelta
     return Config(
-        population_size=java_config.populationSize(),
-        tick_count=java_config.tickCount(),
-        thread_count=java_config.threadCount(),
+        population_size=to_python(int, java_config.populationSize()),
+        tick_count=to_python(int, java_config.tickCount()),
+        thread_count=to_python(int, java_config.threadCount()),
         thread_timeout=to_python(timedelta, java_config.threadTimeout()),
-        are_threads_synced=java_config.areThreadsSynced(),
+        are_threads_synced=to_python(bool, java_config.areThreadsSynced()),
         agent_generator=_wrapper_object_to_python(AgentGenerator, java_config.agentGenerator()),
         environment_generator=_wrapper_object_to_python(EnvironmentGenerator, java_config.environmentGenerator()),
         scheduler=_wrapper_object_to_python(Scheduler, java_config.scheduler()),
         run_log_database_factory=_wrapper_object_to_python(AttributeSetLogDatabaseFactory, java_config.runLogDatabaseFactory()),
-        seed=int(java_config.seed())
+        seed=to_python(int, java_config.seed())
     )
 
 

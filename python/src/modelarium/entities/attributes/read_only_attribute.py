@@ -16,7 +16,8 @@ class ReadOnlyAttribute(ProtectedConstructorWrapperObject):
 
     @property
     def is_logged(self) -> bool:
-        return self._java_object.isLogged()
+        from modelarium._java import to_python
+        return to_python(bool, self._java_object.isLogged())
 
     @property
     def access_level(self) -> AttributeAccessLevel:

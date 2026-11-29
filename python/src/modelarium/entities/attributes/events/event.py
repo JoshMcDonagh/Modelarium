@@ -47,7 +47,8 @@ class Event(Attribute):
         pass
 
     def is_triggered(self) -> bool:
-        return self._java_object.isTriggered()
+        from modelarium._java import to_python
+        return to_python(bool, self._java_object.isTriggered())
 
     @abstractmethod
     def _java_is_triggered(self, java_context: object) -> bool:

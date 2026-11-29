@@ -86,8 +86,9 @@ class _AgentEvent(AgentEvent):
 
     @override
     def _is_triggered(self, context: Context) -> bool:
+        from modelarium._java import to_python
         from modelarium._java import to_java
-        return self._java_object.isTriggered(to_java(context))
+        return to_python(bool, self._java_object.isTriggered(to_java(context)))
 
 
 class _EnvironmentEvent(EnvironmentEvent):
@@ -102,8 +103,9 @@ class _EnvironmentEvent(EnvironmentEvent):
 
     @override
     def _is_triggered(self, context: Context) -> bool:
+        from modelarium._java import to_python
         from modelarium._java import to_java
-        return self._java_object.isTriggered(to_java(context))
+        return to_python(bool, self._java_object.isTriggered(to_java(context)))
 
 
 class _ReadOnlyEvent(ReadOnlyEvent):

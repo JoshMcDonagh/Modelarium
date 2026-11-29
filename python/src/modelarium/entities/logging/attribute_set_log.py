@@ -16,11 +16,13 @@ class AttributeSetLog(ProtectedConstructorWrapperObject):
 
     @property
     def attribute_log_count(self) -> int:
-        return self._java_object.attributeLogCount()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.attributeLogCount())
 
     @property
     def attribute_log_entry_count(self) -> int:
-        return self._java_object.attributeLogEntryCount()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.attributeLogEntryCount())
 
     def get_values(self, attribute_name: str) -> list[object]:
         from modelarium._java import to_python

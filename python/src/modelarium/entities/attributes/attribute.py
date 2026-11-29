@@ -3,7 +3,6 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
-from modelarium._java import to_python
 from modelarium._java.objects.wrapper_object import WrapperObject
 
 if TYPE_CHECKING:
@@ -14,11 +13,13 @@ if TYPE_CHECKING:
 class Attribute(ABC, WrapperObject):
     @property
     def name(self) -> str:
+        from modelarium._java import to_python
         return to_python(str, self._java_object.name())
 
     @property
     def is_logged(self) -> bool:
-        return self._java_object.isLogged()
+        from modelarium._java import to_python
+        return to_python(bool, self._java_object.isLogged())
 
     @property
     def access_level(self) -> AttributeAccessLevel:
