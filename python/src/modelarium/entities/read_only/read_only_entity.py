@@ -15,7 +15,8 @@ if TYPE_CHECKING:
 
 class ReadOnlyEntity(ProtectedConstructorWrapperObject):
     def name(self) -> str:
-        return self._java_object.name()
+        from modelarium._java import to_python
+        return to_python(str, self._java_object.name())
 
     def attribute_set_count(self) -> int:
         return self._java_object.attributeSetCount()

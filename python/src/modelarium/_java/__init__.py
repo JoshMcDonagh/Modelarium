@@ -1,4 +1,4 @@
-from typing import Any, cast
+from typing import Any, cast, overload
 
 import jpype
 
@@ -28,11 +28,11 @@ def java_class_is_instance_of(java_object: object, java_class_name_to_check_inst
 
 def to_python(python_type: type[PYTHON_OBJECT_T], java_object: object) -> PYTHON_OBJECT_T:
     if java_object is None:
-        return None
+        return cast(PYTHON_OBJECT_T, None)
 
     from modelarium._java.language_conversion.types.directly_compatible import is_directly_compatible_type
     if is_directly_compatible_type(python_type):
-        return java_object
+        return python_type(java_object)
 
     from modelarium._java.language_conversion.subclasses import subclass_needs_to_be_converted_from
     if subclass_needs_to_be_converted_from(python_type):

@@ -13,12 +13,15 @@ class RandomGenerator(WrapperObject):
             super().__init__(java_random_generator(jpype.JLong(seed)))
 
     def next_int(self, bound: int | None = None) -> int:
+        from modelarium._java import to_python
         if bound is None:
-            return int(self._java_object.nextInt())
-        return int(self._java_object.nextInt(bound))
+            return to_python(int, self._java_object.nextInt())
+        return to_python(int, self._java_object.nextInt(bound))
 
     def next_double(self) -> float:
-        return float(self._java_object.nextDouble())
+        from modelarium._java import to_python
+        return to_python(float, self._java_object.nextDouble())
 
     def next_boolean(self) -> bool:
-        return bool(self._java_object.nextBoolean())
+        from modelarium._java import to_python
+        return to_python(bool, self._java_object.nextBoolean())

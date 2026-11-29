@@ -26,7 +26,8 @@ class AttributeSet(ABC, WrapperObject):
 
     @property
     def name(self) -> str:
-        return self._java_object.name()
+        from modelarium._java import to_python
+        return to_python(str, self._java_object.name())
 
     @property
     def size(self) -> int:

@@ -31,14 +31,17 @@ class ReadOnlyAgentSet(Iterable["ReadOnlyAgent"], ProtectedConstructorWrapperObj
 
     @property
     def size(self) -> int:
-        return self._java_object.size()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.size())
 
     @property
     def is_empty(self) -> bool:
-        return self._java_object.isEmpty()
+        from modelarium._java import to_python
+        return to_python(bool, self._java_object.isEmpty())
 
     def does_agent_exist(self, agent_name: str) -> bool:
-        return self._java_object.doesAgentExist(agent_name)
+        from modelarium._java import to_python
+        return to_python(bool, self._java_object.doesAgentExist(agent_name))
 
     def get_filtered_agents(
             self,

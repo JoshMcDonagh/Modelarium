@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from modelarium.entities.attributes.events.read_only_event import ReadOnlyEvent
     from modelarium.entities.contexts.context import Context
 
+
 class Event(Attribute):
     def __init__(
             self,
@@ -36,9 +37,6 @@ class Event(Attribute):
             run_logic,
             trigger_logic
         ))
-
-    def __str__(self) -> str:
-        return self._java_object.toString()
 
     @abstractmethod
     def _java_run(self, java_context: object) -> None:

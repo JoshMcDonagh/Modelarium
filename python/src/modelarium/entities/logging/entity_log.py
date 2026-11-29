@@ -10,7 +10,8 @@ if TYPE_CHECKING:
 
 class EntityLog(ProtectedConstructorWrapperObject):
     def get_entity_name(self) -> str:
-        return self._java_object.getEntityName()
+        from modelarium._java import to_python
+        return to_python(str, self._java_object.getEntityName())
 
     def get(self, attribute_set_id: int | str) -> AttributeSetLog:
         from modelarium.entities.logging.attribute_set_log import AttributeSetLog

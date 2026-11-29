@@ -8,7 +8,8 @@ class WrapperObject(ConvertiblePythonObject):
         self._java_obj = java_obj
 
     def __str__(self) -> str:
-        return self._java_object.toString()
+        from modelarium._java import to_python
+        return to_python(str, self._java_object.toString())
 
     @property
     def _java_object(self) -> Any:

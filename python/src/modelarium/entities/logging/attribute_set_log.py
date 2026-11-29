@@ -3,10 +3,12 @@ from modelarium._java.objects.protected_constructor_wrapper_object import Protec
 
 class AttributeSetLog(ProtectedConstructorWrapperObject):
     def get_owner_name(self) -> str:
-        return self._java_object.getOwnerName()
+        from modelarium._java import to_python
+        return to_python(str, self._java_object.getOwnerName())
 
     def get_attribute_set_name(self) -> str:
-        return self._java_object.getAttributeSetName()
+        from modelarium._java import to_python
+        return to_python(str, self._java_object.getAttributeSetName())
 
     def get_attribute_names_list(self) -> list[str]:
         from modelarium._java import to_python

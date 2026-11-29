@@ -20,15 +20,18 @@ class Entity(ABC, WrapperObject):
 
     @property
     def name(self) -> str:
-        return self._java_object.name()
+        from modelarium._java import to_python
+        return to_python(str, self._java_object.name())
 
     @property
     def attribute_set_count(self) -> int:
-        return self._java_object.attributeSetCount()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.attributeSetCount())
 
     @property
     def attribute_count(self) -> int:
-        return self._java_object.attributeCount()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.attributeCount())
 
     @abstractmethod
     def get_attribute_set(self, attribute_set_id: int | str) -> AttributeSet:

@@ -4,12 +4,15 @@ from modelarium._java.objects.protected_constructor_wrapper_object import Protec
 class ReadOnlyClock(ProtectedConstructorWrapperObject):
     @property
     def current_tick(self) -> int:
-        return self._java_object.currentTick()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.currentTick())
 
     @property
     def total_tick_count(self) -> int:
-        return self._java_object.totalTickCount()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.totalTickCount())
 
     @property
     def is_finished(self) -> bool:
-        return self._java_object.isFinished()
+        from modelarium._java import to_python
+        return to_python(bool, self._java_object.isFinished())

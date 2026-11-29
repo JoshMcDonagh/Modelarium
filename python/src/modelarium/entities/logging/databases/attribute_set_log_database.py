@@ -42,7 +42,8 @@ class AttributeSetLogDatabase(ABC, WrapperObject):
             ))
 
     def get_database_path(self) -> str:
-        return self._java_object.getDatabasePath()
+        from modelarium._java import to_python
+        return to_python(str, self._java_object.getDatabasePath())
 
     @abstractmethod
     def connect(self) -> None:

@@ -49,17 +49,20 @@ class AgentSet(Iterable["Agent"], WrapperObject):
 
     @property
     def size(self) -> int:
-        return self._java_object.size()
+        from modelarium._java import to_python
+        return to_python(int, self._java_object.size())
 
     @property
     def is_empty(self) -> bool:
-        return self._java_object.isEmpty()
+        from modelarium._java import to_python
+        return to_python(bool, self._java_object.isEmpty())
 
     def clear(self) -> None:
         return self._java_object.clear()
 
     def does_agent_exist(self, agent_name: str) -> bool:
-        return self._java_object.doesAgentExist(agent_name)
+        from modelarium._java import to_python
+        return to_python(bool, self._java_object.doesAgentExist(agent_name))
 
     def update(self, other_agent_set: AgentSet, are_deep_copied: bool) -> None:
         from modelarium._java import to_java
