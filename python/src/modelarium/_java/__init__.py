@@ -10,14 +10,14 @@ def java_class(java_class_name: str) -> Any:
 
 
 def java_class_name_of(java_object: object) -> str:
-    return str(cast(Any, java_object).getClass().getName())
+    return to_python(str, cast(Any, java_object).getClass().getName())
 
 
 def java_parent_class_names_of(java_object: object) -> list[str]:
     java_parent_class = cast(Any, java_object).getClass().getSuperclass()
     parent_class_names = []
     while java_parent_class is not None:
-        parent_class_names.append(str(java_parent_class.getName()))
+        parent_class_names.append(to_python(str, java_parent_class.getName()))
         java_parent_class = java_parent_class.getSuperclass()
     return parent_class_names
 

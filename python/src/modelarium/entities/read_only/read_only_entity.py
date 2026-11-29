@@ -38,14 +38,23 @@ class ReadOnlyEntity(ProtectedConstructorWrapperObject):
     def get_event(self, attribute_set_name: str, event_name: str) -> ReadOnlyEvent:
         from modelarium.entities.attributes.events.read_only_event import ReadOnlyEvent
         from modelarium._java import to_python
-        return to_python(ReadOnlyEvent, self._java_object.getEvent(attribute_set_name, event_name))
+        from modelarium._java import to_java
+        return to_python(ReadOnlyEvent, self._java_object.getEvent(to_java(attribute_set_name), to_java(event_name)))
 
     def get_routine(self, attribute_set_name: str, routine_name: str) -> ReadOnlyRoutine:
         from modelarium.entities.attributes.routines.read_only_routine import ReadOnlyRoutine
         from modelarium._java import to_python
-        return to_python(ReadOnlyRoutine, self._java_object.getRoutine(attribute_set_name, routine_name))
+        from modelarium._java import to_java
+        return to_python(
+            ReadOnlyRoutine,
+            self._java_object.getRoutine(to_java(attribute_set_name), to_java(routine_name))
+        )
 
     def get_property(self, attribute_set_name: str, property_name: str) -> ReadOnlyProperty:
         from modelarium.entities.attributes.properties.read_only_property import ReadOnlyProperty
         from modelarium._java import to_python
-        return to_python(ReadOnlyProperty, self._java_object.getProperty(attribute_set_name, property_name))
+        from modelarium._java import to_java
+        return to_python(
+            ReadOnlyProperty,
+            self._java_object.getProperty(to_java(attribute_set_name), to_java(property_name))
+        )

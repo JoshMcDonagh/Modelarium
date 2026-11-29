@@ -32,8 +32,9 @@ class AttributeSetLogDatabase(ABC, WrapperObject):
                 get_attribute_value_logic
             ))
         else:
+            from modelarium._java import to_java
             super().__init__(java_cls(
-                database_path,
+                to_java(database_path),
                 connect_logic,
                 disconnect_logic,
                 add_attribute_value_logic,
@@ -53,25 +54,26 @@ class AttributeSetLogDatabase(ABC, WrapperObject):
     def disconnect(self) -> None:
         pass
 
-    def _java_add_attribute_value(self, attribute_name: str, java_attribute_value: object) -> None:
+    def _java_add_attribute_value(self, attribute_name: object, java_attribute_value: object) -> None:
         from modelarium._java import to_python
-        self.add_attribute_value(attribute_name, to_python(object, java_attribute_value))
+        self.add_attribute_value(to_python(str, attribute_name), to_python(object, java_attribute_value))
 
     @abstractmethod
     def add_attribute_value(self, attribute_name: str, attribute_value: object) -> None:
         pass
 
-    def _java_set_attribute_column(self, attribute_name: str, java_attribute_values: Iterable[object]) -> None:
+    def _java_set_attribute_column(self, attribute_name: object, java_attribute_values: Iterable[object]) -> None:
         from modelarium._java import to_python
-        self.set_attribute_column(attribute_name, to_python(list[object], java_attribute_values))
+        self.set_attribute_column(to_python(str, attribute_name), to_python(list[object], java_attribute_values))
 
     @abstractmethod
     def set_attribute_column(self, attribute_name: str, attribute_values: list[object]) -> None:
         pass
 
-    def _java_get_attribute_column_as_list(self, attribute_name: str) -> Iterable[object]:
+    def _java_get_attribute_column_as_list(self, attribute_name: object) -> Iterable[object]:
         from modelarium._java import to_java
-        return cast(Iterable[object], to_java(self.get_attribute_column_as_list(attribute_name)))
+        from modelarium._java import to_python
+        return cast(Iterable[object], to_java(self.get_attribute_column_as_list(to_python(str, attribute_name))))
 
     @abstractmethod
     def get_attribute_column_as_list(self, attribute_name: str) -> list[object]:

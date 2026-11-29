@@ -45,7 +45,7 @@ class Environment(Entity):
         if attribute_sets is None:
             WrapperObject.__init__(self, java_object(to_java(name)))
         else:
-            WrapperObject.__init__(self, java_object(to_java(attribute_sets)))
+            WrapperObject.__init__(self, java_object(to_java(name), to_java(attribute_sets)))
 
     @property
     @override
@@ -58,7 +58,8 @@ class Environment(Entity):
     def get_attribute_set(self, attribute_set_id: int | str) -> EnvironmentAttributeSet:
         from modelarium.entities.attributes.sets.environment_attribute_set import EnvironmentAttributeSet
         from modelarium._java import to_python
-        return to_python(EnvironmentAttributeSet, self._java_object.getAttributeSet(attribute_set_id))
+        from modelarium._java import to_java
+        return to_python(EnvironmentAttributeSet, self._java_object.getAttributeSet(to_java(attribute_set_id)))
 
     def get_event(self, attribute_set_id: int | str, event_id: int | str) -> EnvironmentEvent:
         return self.get_attribute_set(attribute_set_id).get_event(event_id)

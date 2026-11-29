@@ -40,7 +40,8 @@ class AgentSet(Iterable["Agent"], WrapperObject):
     def get(self, agent_id: int | str) -> Agent:
         from modelarium.entities.agent import Agent
         from modelarium._java import to_python
-        return to_python(Agent, self._java_object.get(agent_id))
+        from modelarium._java import to_java
+        return to_python(Agent, self._java_object.get(to_java(agent_id)))
 
     def get_as_list(self) -> list[Agent]:
         from modelarium.entities.agent import Agent
@@ -62,11 +63,12 @@ class AgentSet(Iterable["Agent"], WrapperObject):
 
     def does_agent_exist(self, agent_name: str) -> bool:
         from modelarium._java import to_python
-        return to_python(bool, self._java_object.doesAgentExist(agent_name))
+        from modelarium._java import to_java
+        return to_python(bool, self._java_object.doesAgentExist(to_java(agent_name)))
 
     def update(self, other_agent_set: AgentSet, are_deep_copied: bool) -> None:
         from modelarium._java import to_java
-        self._java_object.update(to_java(other_agent_set), are_deep_copied)
+        self._java_object.update(to_java(other_agent_set), to_java(are_deep_copied))
 
     def get_filtered_agents(
             self,
@@ -74,14 +76,15 @@ class AgentSet(Iterable["Agent"], WrapperObject):
             include_dead_agents: bool = False
     ) -> AgentSet:
         from modelarium.entities.read_only.read_only_agent import ReadOnlyAgent
+        from modelarium._java import to_java
         from modelarium._java import to_python
 
         java_agent_filter = jpype.JProxy(
             "java.util.function.Predicate",
-            dict={"test": lambda java_agent: agent_filter(to_python(ReadOnlyAgent, java_agent))}
+            dict={"test": lambda java_agent: to_java(agent_filter(to_python(ReadOnlyAgent, java_agent)))}
         )
 
-        return to_python(AgentSet, self._java_object.getFilteredAgents(java_agent_filter, include_dead_agents))
+        return to_python(AgentSet, self._java_object.getFilteredAgents(java_agent_filter, to_java(include_dead_agents)))
 
     def get_random_iterator(self, random_generator: RandomGenerator) -> Iterator[Agent]:
         from modelarium.entities.agent import Agent

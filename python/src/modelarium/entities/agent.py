@@ -17,7 +17,7 @@ class Agent(Entity):
     def __init__(self, name: str, attribute_sets: list[AgentAttributeSet]) -> None:
         from modelarium._java import java_class
         from modelarium._java import to_java
-        super().__init__(java_class("modelarium.entities.Agent")(name, to_java(attribute_sets)))
+        super().__init__(java_class("modelarium.entities.Agent")(to_java(name), to_java(attribute_sets)))
 
     @property
     @override
@@ -30,7 +30,8 @@ class Agent(Entity):
     def get_attribute_set(self, attribute_set_id: int | str) -> AgentAttributeSet:
         from modelarium.entities.attributes.sets.agent_attribute_set import AgentAttributeSet
         from modelarium._java import to_python
-        return to_python(AgentAttributeSet, self._java_object.getAttributeSet(attribute_set_id))
+        from modelarium._java import to_java
+        return to_python(AgentAttributeSet, self._java_object.getAttributeSet(to_java(attribute_set_id)))
 
     def get_event(self, attribute_set_id: int | str, event_id: int | str) -> AgentEvent:
         return self.get_attribute_set(attribute_set_id).get_event(event_id)

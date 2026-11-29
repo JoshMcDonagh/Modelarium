@@ -21,13 +21,14 @@ class AgentEvent(Event, AgentAttribute):
         )
 
     @override
-    def _java_is_triggered(self, java_context: object) -> bool:
+    def _java_is_triggered(self, java_context: object) -> object:
         from modelarium._java import to_python
         from modelarium.entities.contexts.agent_context import AgentContext
-        return self._is_triggered(to_python(AgentContext, java_context))
+        from modelarium._java import to_java
+        return to_java(self._is_triggered(to_python(AgentContext, java_context)))
 
     @override
     def _java_run(self, java_context: object) -> None:
         from modelarium._java import to_python
         from modelarium.entities.contexts.agent_context import AgentContext
-        return self._run(to_python(AgentContext, java_context))
+        self._run(to_python(AgentContext, java_context))

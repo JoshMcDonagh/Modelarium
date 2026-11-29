@@ -16,7 +16,8 @@ class RandomGenerator(WrapperObject):
         from modelarium._java import to_python
         if bound is None:
             return to_python(int, self._java_object.nextInt())
-        return to_python(int, self._java_object.nextInt(bound))
+        from modelarium._java import to_java
+        return to_python(int, self._java_object.nextInt(to_java(bound)))
 
     def next_double(self) -> float:
         from modelarium._java import to_python

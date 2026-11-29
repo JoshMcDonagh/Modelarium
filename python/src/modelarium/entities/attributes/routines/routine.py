@@ -26,7 +26,7 @@ class Routine(Attribute):
         from modelarium._java.objects.wrapper_object import WrapperObject
         from modelarium._java import to_java
         WrapperObject.__init__(self, java_class(java_class_name)(
-            name,
+            to_java(name),
             to_java(access_level),
             run_logic
         ))

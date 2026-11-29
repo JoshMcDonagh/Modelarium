@@ -22,7 +22,8 @@ class ReadOnlyAgentSet(Iterable["ReadOnlyAgent"], ProtectedConstructorWrapperObj
     def get(self, agent_id: int | str) -> ReadOnlyAgent:
         from modelarium.entities.read_only.read_only_agent import ReadOnlyAgent
         from modelarium._java import to_python
-        return to_python(ReadOnlyAgent, self._java_object.get(agent_id))
+        from modelarium._java import to_java
+        return to_python(ReadOnlyAgent, self._java_object.get(to_java(agent_id)))
 
     def get_as_list(self) -> list[ReadOnlyAgent]:
         from modelarium.entities.read_only.read_only_agent import ReadOnlyAgent
@@ -41,7 +42,8 @@ class ReadOnlyAgentSet(Iterable["ReadOnlyAgent"], ProtectedConstructorWrapperObj
 
     def does_agent_exist(self, agent_name: str) -> bool:
         from modelarium._java import to_python
-        return to_python(bool, self._java_object.doesAgentExist(agent_name))
+        from modelarium._java import to_java
+        return to_python(bool, self._java_object.doesAgentExist(to_java(agent_name)))
 
     def get_filtered_agents(
             self,
@@ -49,14 +51,18 @@ class ReadOnlyAgentSet(Iterable["ReadOnlyAgent"], ProtectedConstructorWrapperObj
             include_dead_agents: bool = False
     ) -> ReadOnlyAgentSet:
         from modelarium.entities.read_only.read_only_agent import ReadOnlyAgent
+        from modelarium._java import to_java
         from modelarium._java import to_python
 
         java_agent_filter = jpype.JProxy(
             "java.util.function.Predicate",
-            dict={"test": lambda java_agent: agent_filter(to_python(ReadOnlyAgent, java_agent))}
+            dict={"test": lambda java_agent: to_java(agent_filter(to_python(ReadOnlyAgent, java_agent)))}
         )
 
-        return to_python(ReadOnlyAgentSet, self._java_object.getFilteredAgents(java_agent_filter, include_dead_agents))
+        return to_python(
+            ReadOnlyAgentSet,
+            self._java_object.getFilteredAgents(java_agent_filter, to_java(include_dead_agents))
+        )
 
     def get_random_iterator(self, random_generator: RandomGenerator) -> Iterator[ReadOnlyAgent]:
         from modelarium.entities.read_only.read_only_agent import ReadOnlyAgent

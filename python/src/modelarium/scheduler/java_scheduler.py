@@ -25,10 +25,11 @@ class JavaScheduler(Scheduler):
             agent_set: AgentSet,
             random: RandomGenerator
     ) -> None:
+        from modelarium._java import to_java
         self._java_object.runTick(
-            thread_name,
-            clock._java_object,
-            environment._java_object,
-            agent_set._java_object,
-            random._java_object
+            to_java(thread_name),
+            to_java(clock),
+            to_java(environment),
+            to_java(agent_set),
+            to_java(random)
         )

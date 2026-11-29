@@ -11,20 +11,26 @@ class ReadOnlyResultsForEnvironment(ReadOnlyResultsForEntities):
 
     def attribute_log_count(self, attribute_set_name: str) -> int:
         from modelarium._java import to_python
-        return to_python(int, self._java_object.attributeLogCount(attribute_set_name))
+        from modelarium._java import to_java
+        return to_python(int, self._java_object.attributeLogCount(to_java(attribute_set_name)))
 
     def attribute_logs(self, attribute_set_name: str, attribute_name: str) -> pd.DataFrame:
         from modelarium._java import to_python
+        from modelarium._java import to_java
         return self._make_attribute_logs_df(
             attribute_name,
-            to_python(list[object], self._java_object.attributeLogs(attribute_set_name, attribute_name))
+            to_python(list[object], self._java_object.attributeLogs(
+                to_java(attribute_set_name),
+                to_java(attribute_name)
+            ))
         )
 
     def attribute_set_logs(self, attribute_set_name: str) -> pd.DataFrame:
         from modelarium._java import to_python
+        from modelarium._java import to_java
         return self._make_attribute_set_logs_df(to_python(
             dict[str, list[object]],
-            self._java_object.attributeSetLogs(attribute_set_name)
+            self._java_object.attributeSetLogs(to_java(attribute_set_name))
         ))
 
     def environment_logs(self) -> pd.DataFrame:

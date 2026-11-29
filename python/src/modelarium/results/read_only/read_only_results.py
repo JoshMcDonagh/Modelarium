@@ -23,7 +23,5 @@ class ReadOnlyResults(ProtectedConstructorWrapperObject):
 
     def export(self, export_location: str | Path) -> Path:
         from modelarium._java import to_python
-        if isinstance(export_location, Path):
-            from modelarium._java import to_java
-            return to_python(Path, self._java_object.export(to_java(export_location)))
-        return to_python(Path, self._java_object.export(export_location))
+        from modelarium._java import to_java
+        return to_python(Path, self._java_object.export(to_java(export_location)))

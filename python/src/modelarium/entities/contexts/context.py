@@ -27,7 +27,8 @@ class Context(ABC, ProtectedConstructorWrapperObject):
 
     def does_agent_exist_in_this_core(self, agent_name: str) -> bool:
         from modelarium._java import to_python
-        return to_python(bool, self._java_object.doesAgentExistInThisCore(agent_name))
+        from modelarium._java import to_java
+        return to_python(bool, self._java_object.doesAgentExistInThisCore(to_java(agent_name)))
 
     def get_current_population_size(self) -> int:
         from modelarium._java import to_python
@@ -36,7 +37,8 @@ class Context(ABC, ProtectedConstructorWrapperObject):
     def get_agent(self, target_agent_name: str) -> ReadOnlyAgent:
         from modelarium.entities.read_only.read_only_agent import ReadOnlyAgent
         from modelarium._java import to_python
-        return to_python(ReadOnlyAgent, self._java_object.getAgent(target_agent_name))
+        from modelarium._java import to_java
+        return to_python(ReadOnlyAgent, self._java_object.getAgent(to_java(target_agent_name)))
 
     def get_filtered_agents(
             self, agent_filter: Callable[[ReadOnlyAgent], bool],
@@ -44,12 +46,18 @@ class Context(ABC, ProtectedConstructorWrapperObject):
     ) -> ReadOnlyAgentSet:
         from modelarium.entities.agent_sets.read_only_agent_set import ReadOnlyAgentSet
         from modelarium.entities.read_only.read_only_agent import ReadOnlyAgent
+        from modelarium._java import to_java
         from modelarium._java import to_python
+
         java_filter = jpype.JProxy(
             "java.util.function.Predicate",
-            dict={"test": lambda java_agent: agent_filter(to_python(ReadOnlyAgent, java_agent))}
+            dict={"test": lambda java_agent: to_java(agent_filter(to_python(ReadOnlyAgent, java_agent)))}
         )
-        return to_python(ReadOnlyAgentSet, self._java_object.getFilteredAgents(java_filter, include_dead_agents))
+
+        return to_python(
+            ReadOnlyAgentSet,
+            self._java_object.getFilteredAgents(java_filter, to_java(include_dead_agents))
+        )
 
     def get_random(self) -> RandomGenerator:
         from modelarium.utils.random_generator import RandomGenerator
@@ -66,11 +74,9 @@ class Context(ABC, ProtectedConstructorWrapperObject):
 
     def kill_agent(self, agent: str | ReadOnlyAgent) -> None:
         from modelarium.entities.read_only.read_only_agent import ReadOnlyAgent
-        if isinstance(agent, ReadOnlyAgent):
+        if isinstance(agent, ReadOnlyAgent) or isinstance(agent, str):
             from modelarium._java import to_java
             self._java_object.killAgent(to_java(agent))
-        elif isinstance(agent, str):
-            self._java_object.killAgent(agent)
         else:
             raise TypeError("Agent identifier must be a string or a ReadOnlyAgent, not: {}".format(type(agent)))
 

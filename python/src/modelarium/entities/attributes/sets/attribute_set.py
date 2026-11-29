@@ -22,7 +22,7 @@ class AttributeSet(ABC, WrapperObject):
     ) -> None:
         from modelarium._java import java_class
         from modelarium._java import to_java
-        super().__init__(java_class(java_class_name)(name, to_java(attributes)))
+        super().__init__(java_class(java_class_name)(to_java(name), to_java(attributes)))
 
     @property
     def name(self) -> str:

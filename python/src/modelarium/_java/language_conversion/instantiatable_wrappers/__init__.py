@@ -181,11 +181,11 @@ def _config_to_java(config: Config) -> object:
     from modelarium._java import java_class
     from modelarium._java import to_java
     return java_class("modelarium.Config")(
-        config.population_size,
-        config.tick_count,
-        config.thread_count,
+        to_java(config.population_size),
+        to_java(config.tick_count),
+        to_java(config.thread_count),
         to_java(config.thread_timeout),
-        config.are_threads_synced,
+        to_java(config.are_threads_synced),
         _wrapper_object_to_java(config.agent_generator),
         _wrapper_object_to_java(config.environment_generator),
         _wrapper_object_to_java(config.scheduler),

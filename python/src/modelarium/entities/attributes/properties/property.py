@@ -35,8 +35,8 @@ class Property(Attribute, Generic[PROPERTY_T]):
         from modelarium._java.objects.wrapper_object import WrapperObject
         from modelarium._java import to_java
         WrapperObject.__init__(self, java_class(java_class_name)(
-            name,
-            is_logged,
+            to_java(name),
+            to_java(is_logged),
             to_java(access_level),
             getter,
             setter,

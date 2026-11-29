@@ -26,7 +26,7 @@ class Scheduler(ABC, WrapperObject):
 
     def _java_run_tick(
             self,
-            thread_name: str,
+            thread_name: object,
             java_clock: object,
             java_environment: object,
             java_agent_set: object,
@@ -38,7 +38,7 @@ class Scheduler(ABC, WrapperObject):
         from modelarium.utils.random_generator import RandomGenerator
         from modelarium._java import to_python
         self.run_tick(
-            thread_name,
+            to_python(str, thread_name),
             to_python(ReadOnlyClock, java_clock),
             to_python(ReadOnlyEnvironment, java_environment),
             to_python(AgentSet, java_agent_set),

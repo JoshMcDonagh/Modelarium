@@ -31,8 +31,9 @@ def _get_copier_proxy() -> object:
 _stringifier_proxy = None
 
 
-def _string_of_payload(payload: PythonPayload) -> str:
-    return str(payload.value)
+def _string_of_payload(payload: PythonPayload) -> object:
+    from modelarium._java import to_java
+    return to_java(payload.value)
 
 
 def _get_stringifier_proxy() -> object:

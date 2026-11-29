@@ -7,8 +7,9 @@ from modelarium._java.language_conversion import PYTHON_OBJECT_T
 
 
 def _java_duration_to_python_timedelta(java_duration: object) -> timedelta:
-    seconds = int(cast(Any, java_duration).getSeconds())
-    nanoseconds = int(cast(Any, java_duration).getNano())
+    from modelarium._java import to_python
+    seconds = to_python(int, cast(Any, java_duration).getSeconds())
+    nanoseconds = to_python(int, cast(Any, java_duration).getNano())
 
     return timedelta(seconds=seconds, microseconds=nanoseconds // 1_000)
 
@@ -48,7 +49,8 @@ def _java_map_to_python_dict(
 
 
 def _java_path_to_python_path(java_path: object) -> Path:
-    return Path(str(java_path))
+    from modelarium._java import to_python
+    return Path(to_python(str, java_path))
 
 
 def to_defined_python_type(python_type: type[PYTHON_OBJECT_T], java_object: object) -> PYTHON_OBJECT_T:

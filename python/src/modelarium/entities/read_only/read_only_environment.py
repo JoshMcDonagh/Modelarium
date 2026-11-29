@@ -15,4 +15,8 @@ class ReadOnlyEnvironment(ReadOnlyEntity):
         from modelarium.entities.attributes.sets.read_only.read_only_environment_attribute_set import \
             ReadOnlyEnvironmentAttributeSet
         from modelarium._java import to_python
-        return to_python(ReadOnlyEnvironmentAttributeSet, self._java_object.getAttributeSet(attribute_set_identifier))
+        from modelarium._java import to_java
+        return to_python(
+            ReadOnlyEnvironmentAttributeSet,
+            self._java_object.getAttributeSet(to_java(attribute_set_identifier))
+        )

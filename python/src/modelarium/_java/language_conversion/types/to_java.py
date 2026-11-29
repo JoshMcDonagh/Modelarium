@@ -39,7 +39,8 @@ def _python_dict_to_java_hash_map(python_dict: dict) -> object:
 
 def _python_path_to_java_path(python_path: Path) -> object:
     from modelarium._java import java_class
-    return java_class("java.nio.file.Path").of(str(python_path))
+    from modelarium._java import to_java
+    return java_class("java.nio.file.Path").of(to_java(str(python_path)))
 
 
 def to_defined_java_type(python_object: PYTHON_OBJECT_T) -> object:

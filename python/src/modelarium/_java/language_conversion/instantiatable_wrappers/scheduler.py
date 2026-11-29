@@ -27,7 +27,7 @@ class _Scheduler(Scheduler):
     ) -> None:
         from modelarium._java import to_java
         self._java_object.runTick(
-            thread_name,
+            to_java(thread_name),
             to_java(clock),
             to_java(environment),
             to_java(agent_set),

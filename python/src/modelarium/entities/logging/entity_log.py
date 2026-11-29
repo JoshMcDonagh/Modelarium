@@ -16,7 +16,8 @@ class EntityLog(ProtectedConstructorWrapperObject):
     def get(self, attribute_set_id: int | str) -> AttributeSetLog:
         from modelarium.entities.logging.attribute_set_log import AttributeSetLog
         from modelarium._java import to_python
-        return to_python(AttributeSetLog, self._java_object.get(attribute_set_id))
+        from modelarium._java import to_java
+        return to_python(AttributeSetLog, self._java_object.get(to_java(attribute_set_id)))
 
     @property
     def attribute_set_log_count(self) -> int:

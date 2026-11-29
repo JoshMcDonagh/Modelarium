@@ -31,8 +31,8 @@ class Event(Attribute):
         from modelarium._java.objects.wrapper_object import WrapperObject
         from modelarium._java import to_java
         WrapperObject.__init__(self, java_class(java_class_name)(
-            name,
-            is_logged,
+            to_java(name),
+            to_java(is_logged),
             to_java(access_level),
             run_logic,
             trigger_logic
@@ -51,7 +51,7 @@ class Event(Attribute):
         return to_python(bool, self._java_object.isTriggered())
 
     @abstractmethod
-    def _java_is_triggered(self, java_context: object) -> bool:
+    def _java_is_triggered(self, java_context: object) -> object:
         pass
 
     @abstractmethod

@@ -26,7 +26,8 @@ class AttributeSetLog(ProtectedConstructorWrapperObject):
 
     def get_values(self, attribute_name: str) -> list[object]:
         from modelarium._java import to_python
-        return to_python(list[object], self._java_object.getValues(attribute_name))
+        from modelarium._java import to_java
+        return to_python(list[object], self._java_object.getValues(to_java(attribute_name)))
 
     def disconnect_database(self) -> None:
         self._java_object.disconnectDatabase()
