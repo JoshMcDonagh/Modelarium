@@ -68,7 +68,7 @@ def _java_environment_attribute_subclass_to_python(java_attribute: object) -> En
         return to_python(EnvironmentEvent, java_attribute)
 
     if (java_class_name_of(java_attribute) ==
-            "modelarium.entities.attributes.properties.functional.FunctionalEnvironmentProperty"):
+            "modelarium.entities.attributes.properties.functional.PythonFunctionalEnvironmentProperty"):
         from modelarium._java import to_python
         from modelarium.entities.attributes.properties.environment_property import EnvironmentProperty
         return to_python(EnvironmentProperty, java_attribute)
@@ -115,13 +115,13 @@ def _java_property_subclass_to_python(java_property: object) -> Property:
     from modelarium._java import java_class_name_of
 
     if (java_class_name_of(java_property) ==
-            "modelarium.entities.attributes.properties.functional.FunctionalAgentProperty"):
+            "modelarium.entities.attributes.properties.functional.PythonFunctionalAgentProperty"):
         from modelarium._java import to_python
         from modelarium.entities.attributes.properties.agent_property import AgentProperty
         return to_python(AgentProperty, java_property)
 
     if (java_class_name_of(java_property) ==
-            "modelarium.entities.attributes.properties.functional.FunctionalEnvironmentProperty"):
+            "modelarium.entities.attributes.properties.functional.PythonFunctionalEnvironmentProperty"):
         from modelarium._java import to_python
         from modelarium.entities.attributes.properties.environment_property import EnvironmentProperty
         return to_python(EnvironmentProperty, java_property)
