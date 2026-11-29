@@ -15,7 +15,7 @@ class AgentContext(Context):
     @override
     def get_this_attribute(self) -> AgentAttribute:
         from modelarium._java import to_python
-        return to_python(AgentAttribute, self._java_object.getAttribute())
+        return to_python(AgentAttribute, self._java_object.getThisAttribute())
 
     @override
     def get_this_entity(self) -> Agent:
