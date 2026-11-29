@@ -18,7 +18,8 @@ class JavaAttributeSetLogDatabase(AttributeSetLogDatabase):
 
     @override
     def add_attribute_value(self, attribute_name: str, attribute_value: object) -> None:
-        self._java_object.addAttributeValue(attribute_name, attribute_value)
+        from modelarium._java import to_java
+        self._java_object.addAttributeValue(attribute_name, to_java(attribute_value))
 
     @override
     def set_attribute_column(self, attribute_name: str, attribute_values: list[object]) -> None:
