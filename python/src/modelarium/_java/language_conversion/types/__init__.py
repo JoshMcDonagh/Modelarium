@@ -17,4 +17,4 @@ def is_defined_python_type(python_type: type[PYTHON_OBJECT_T]) -> bool:
 
 
 def is_instance_of_defined_python_type(python_object: PYTHON_OBJECT_T) -> bool:
-    return is_defined_python_type(type(python_object))
+    return isinstance(python_object, tuple(_DEFINED_PYTHON_TYPES))
