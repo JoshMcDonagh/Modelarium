@@ -1,9 +1,9 @@
 import pandas as pd
 
-from modelarium._java.objects.protected_constructor_wrapper_object import ProtectedConstructorWrapperObject
+from modelarium.results.read_only.read_only_results_for_entities import ReadOnlyResultsForEntities
 
 
-class ReadOnlyResultsForAgents(ProtectedConstructorWrapperObject):
+class ReadOnlyResultsForAgents(ReadOnlyResultsForEntities):
     @property
     def agent_log_count(self) -> int:
         return self._java_object.agentLogCount()
@@ -14,27 +14,42 @@ class ReadOnlyResultsForAgents(ProtectedConstructorWrapperObject):
     def attribute_log_count(self, agent_name: str, attribute_set_name: str) -> int:
         return self._java_object.attributeLogCount(agent_name, attribute_set_name)
 
-    def attribute_logs(self, agent_name: str, attribute_set_name: str, attribute_name: str) -> list[object]:
+    def attribute_logs(self, agent_name: str, attribute_set_name: str, attribute_name: str) -> pd.DataFrame:
         from modelarium._java import to_python
-        return to_python(list[object], self._java_object.attributeLogs(agent_name, attribute_set_name, attribute_name))
+        return self._make_attribute_logs_df(
+            attribute_name,
+            to_python(list[object], self._java_object.attributeLogs(agent_name, attribute_set_name, attribute_name))
+        )
 
     def attribute_set_logs(self, agent_name: str, attribute_set_name: str) -> pd.DataFrame:
         from modelarium._java import to_python
-        return pd.DataFrame(to_python(
+        return self._make_attribute_set_logs_df(to_python(
             dict[str, list[object]],
             self._java_object.attributeSetLogs(agent_name, attribute_set_name)
         ))
 
     def agent_logs(self, agent_name: str) -> pd.DataFrame:
         from modelarium._java import to_python
-        return pd.DataFrame(to_python(
+        return self._make_entity_logs_df(to_python(
             dict[str, dict[str, list[object]]],
             self._java_object.agentLogs(agent_name)
         ))
 
     def all_logs(self) -> pd.DataFrame:
         from modelarium._java import to_python
-        return pd.DataFrame(to_python(
-            dict[str, dict[str, dict[str, list[object]]]],
-            self._java_object.allLogs()
-        ))
+        all_logs_dict = to_python(dict[str, dict[str, dict[str, list[object]]]], self._java_object.allLogs())
+
+        columns_for_df = {}
+        for agent_name, agent_logs_dict in all_logs_dict.items():
+            for attribute_set_name, attribute_logs_dict in agent_logs_dict.items():
+                for attribute_name, attribute_values in attribute_logs_dict.items():
+                    columns_for_df[(agent_name, attribute_set_name, attribute_name)] = pd.Series(attribute_values)
+
+        all_logs_df = pd.DataFrame(columns_for_df)
+        all_logs_df.columns = pd.MultiIndex.from_tuples(
+            all_logs_df.columns,
+            names=["agent", "attribute_set", "attribute"]
+        )
+        all_logs_df.index.name = "tick"
+
+        return all_logs_df
