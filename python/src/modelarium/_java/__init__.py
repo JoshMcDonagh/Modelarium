@@ -22,6 +22,10 @@ def java_parent_class_names_of(java_object: object) -> list[str]:
     return parent_class_names
 
 
+def java_class_is_instance_of(java_object: object, java_class_name_to_check_instance_of: str) -> bool:
+    return isinstance(java_object, java_class(java_class_name_to_check_instance_of))
+
+
 def to_python(python_type: type[PYTHON_OBJECT_T], java_object: object) -> PYTHON_OBJECT_T:
     if java_object is None:
         return None

@@ -83,13 +83,11 @@ def _java_environment_attribute_subclass_to_python(java_attribute: object) -> En
 
 
 def _java_attribute_subclass_to_python(java_attribute: object) -> Attribute:
-    from modelarium._java import java_parent_class_names_of
-    java_parent_classes = java_parent_class_names_of(java_attribute)
-
-    if "modelarium.entities.attributes.AgentAttribute" in java_parent_classes:
+    from modelarium._java import java_class_is_instance_of
+    if java_class_is_instance_of(java_attribute, "modelarium.entities.attributes.AgentAttribute"):
         return _java_agent_attribute_subclass_to_python(java_attribute)
 
-    if "modelarium.entities.attributes.EnvironmentAttribute" in java_parent_classes:
+    if java_class_is_instance_of(java_attribute,"modelarium.entities.attributes.EnvironmentAttribute"):
         return _java_environment_attribute_subclass_to_python(java_attribute)
 
     raise RuntimeError("Java attribute class type could not be converted to python object")
