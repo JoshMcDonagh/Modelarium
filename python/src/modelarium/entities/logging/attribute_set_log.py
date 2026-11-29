@@ -10,7 +10,7 @@ class AttributeSetLog(ProtectedConstructorWrapperObject):
 
     def get_attribute_names_list(self) -> list[str]:
         from modelarium._java import to_python
-        return to_python(list[str], self._java_object.getAttributeNamesList(), str)
+        return to_python(list[str], self._java_object.getAttributeNamesList())
 
     @property
     def attribute_log_count(self) -> int:
@@ -22,7 +22,7 @@ class AttributeSetLog(ProtectedConstructorWrapperObject):
 
     def get_values(self, attribute_name: str) -> list[object]:
         from modelarium._java import to_python
-        return to_python(list[str], self._java_object.getValues(attribute_name))
+        return to_python(list[object], self._java_object.getValues(attribute_name))
 
     def disconnect_database(self) -> None:
         self._java_object.disconnectDatabase()
