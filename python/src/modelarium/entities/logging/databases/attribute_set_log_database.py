@@ -53,7 +53,8 @@ class AttributeSetLogDatabase(ABC, WrapperObject):
         pass
 
     def _java_add_attribute_value(self, attribute_name: str, java_attribute_value: object) -> None:
-        self.add_attribute_value(attribute_name, java_attribute_value)
+        from modelarium._java import to_python
+        self.add_attribute_value(attribute_name, to_python(object, java_attribute_value))
 
     @abstractmethod
     def add_attribute_value(self, attribute_name: str, attribute_value: object) -> None:
