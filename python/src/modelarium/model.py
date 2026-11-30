@@ -11,8 +11,6 @@ if TYPE_CHECKING:
 
 class Model(WrapperObject):
     def __init__(self, config: Config) -> None:
-        from modelarium import start_jvm
-        start_jvm()
         from modelarium._java import java_class
         from modelarium._java import to_java
         super().__init__(java_class("modelarium.Model")(to_java(config)))
