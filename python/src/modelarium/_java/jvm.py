@@ -3,7 +3,6 @@ from __future__ import annotations
 import os
 from importlib import resources
 from pathlib import Path
-from typing import cast
 
 JARS_DIR = resources.files("modelarium._java").joinpath("jars")
 

@@ -1,4 +1,4 @@
-from typing import Any, cast, overload
+from typing import Any, cast
 
 import jpype
 

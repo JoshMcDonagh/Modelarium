@@ -5,14 +5,15 @@ from typing import TypeVar, Any, TYPE_CHECKING, cast
 
 import jpype
 
-from modelarium._java.objects.convertible_python_object import ConvertiblePythonObject
-from modelarium._java.language_conversion.instantiatable_wrappers.entities import _Agent, _Environment, _AgentSet, _ReadOnlyAgentSet, \
+from modelarium._java.language_conversion.instantiatable_wrappers.entities import _Agent, _Environment, _AgentSet, \
+    _ReadOnlyAgentSet, \
     _ReadOnlyAttribute, _AgentEvent, _EnvironmentEvent, _ReadOnlyEvent, _AgentProperty, _EnvironmentProperty, \
     _ReadOnlyProperty, _AgentRoutine, _EnvironmentRoutine, _ReadOnlyRoutine, _AgentAttributeSet, \
     _EnvironmentAttributeSet, _ReadOnlyAgentAttributeSet, _ReadOnlyEnvironmentAttributeSet, _AgentContext, \
     _EnvironmentContext, _AgentGenerator, _DefaultAgentGenerator, _EnvironmentGenerator, _AttributeSetLog, _EntityLog, \
     _AttributeSetLogDatabase, _DiskBasedAttributeSetLogDatabase, _MemoryBasedAttributeSetLogDatabase, \
     _AttributeSetLogDatabaseFactory, _ReadOnlyAgent, _ReadOnlyEnvironment
+from modelarium._java.objects.convertible_python_object import ConvertiblePythonObject
 from modelarium._java.objects.wrapper_object import WrapperObject
 
 CONVERTABLE_PYTHON_OBJECT_T = TypeVar("CONVERTABLE_PYTHON_OBJECT_T", bound=ConvertiblePythonObject)
