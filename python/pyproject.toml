@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "modelarium"
-version = "0.0.1"
+version = "2.1.0"
 description = "Python wrapper for the Modelarium Java agent-based modelling framework."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -42,4 +42,4 @@ modelarium = ["_java/jars/*.jar"]
 [tool.modelarium]
 java_group_id = "dev.modelarium"
 java_artifact_id = "modelarium"
-java_version = "2.0.0"
+java_version = "2.1.0"
